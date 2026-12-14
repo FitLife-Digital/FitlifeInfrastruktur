@@ -16,6 +16,9 @@ services:
   rabbitmq:
     image: rabbitmq:4-management
     container_name: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: fitlife
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
     ports:
       - "5672:5672"
       - "15672:15672"
@@ -100,6 +103,24 @@ services:
     depends_on:
       - mongodb
       - vault
+    networks:
+      - fitlife-netvaerk
+   
+  memberservice:
+    build: ../member-service
+    container_name: memberservice
+    restart: on-failure
+    ports:
+      - "5298:8080"
+    environment:
+      VAULT_TOKEN: ${VAULT_TOKEN}
+      VAULT_ADDR: https://vault:8200
+      MongoDB__ConnectionString: mongodb://admin:${MONGO_PASSWORD}@mongodb:27017/?authSource=admin
+      RabbitMQ__ConnectionString: amqp://fitlife:${RABBITMQ_PASSWORD}@rabbitmq:5672
+    depends_on:
+      - mongodb
+      - vault
+      - rabbitmq
     networks:
       - fitlife-netvaerk
 
