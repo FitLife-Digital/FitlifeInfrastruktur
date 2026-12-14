@@ -84,6 +84,24 @@ services:
       - vault
     networks:
       - fitlife-netvaerk
+  authservice:
+    build: ../AuthService
+    container_name: authservice
+    restart: on-failure
+    ports:
+      - "5279:8080"
+    environment:
+      VAULT_TOKEN: ${VAULT_TOKEN}
+      VAULT_ADDR: https://vault:8200
+      MongoDB__ConnectionString: mongodb://admin:${MONGO_PASSWORD}@mongodb:27017/?authSource=admin
+      MemberService__BaseUrl: http://memberservice:8080/
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    depends_on:
+      - mongodb
+      - vault
+    networks:
+      - fitlife-netvaerk
 
 networks:
   fitlife-netvaerk:
