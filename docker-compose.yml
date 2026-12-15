@@ -124,6 +124,21 @@ services:
     networks:
       - fitlife-netvaerk
 
+  nginx:
+    image: nginx:latest
+    container_name: nginx
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - authservice
+      - memberservice
+      - classservice
+      - bookingservice
+    ports:
+      - "8080:80"
+    networks:
+      - fitlife-netvaerk
+
 networks:
   fitlife-netvaerk:
     driver: bridge
