@@ -151,9 +151,34 @@ services:
     ports: ["80:80"]
     networks: [fitlife-netvaerk]
 
+
+  # Centralized logging
+  loki:
+    image: grafana/loki:3.5.0
+    container_name: loki
+    command: -config.file=/etc/loki/local-config.yaml
+    ports:
+      - "127.0.0.1:3100:3100"
+    networks:
+      - fitlife-netvaerk
+
+  # Log visualization
+  grafana:
+    image: grafana/grafana:12.0.0
+    container_name: grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - loki
+    networks:
+      - fitlife-netvaerk
+
 networks:
   fitlife-netvaerk:
     driver: bridge
 
 volumes:
   mongo-data:
+  grafana-data:
