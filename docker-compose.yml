@@ -144,6 +144,12 @@ services:
       - "8080:80"
     networks:
       - fitlife-netvaerk
+  frontend:
+    build: ../FitLifeFrontend
+    container_name: frontend
+    restart: on-failure
+    ports: ["80:80"]
+    networks: [fitlife-netvaerk]
 
 networks:
   fitlife-netvaerk:
